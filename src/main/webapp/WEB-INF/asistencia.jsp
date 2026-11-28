@@ -139,7 +139,11 @@
         Metas
     </a>
 
-    <a href="reportes.jsp">
+    <a href="llamadas"><i class="fa-solid fa-phone"></i> Llamadas</a>
+<a href="citas"><i class="fa-solid fa-calendar"></i> Citas</a>
+<a href="vacaciones"><i class="fa-solid fa-umbrella-beach"></i> Vacaciones</a>
+<a href="bajas"><i class="fa-solid fa-user-minus"></i> Bajas</a>
+<a href="reportes.jsp">
         <i class="fa-solid fa-file-lines"></i>
         Reportes
     </a>
