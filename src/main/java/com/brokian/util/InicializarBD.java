@@ -118,6 +118,12 @@ public class InicializarBD {
                 )
                 """);
 
+            st.executeUpdate("ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS empleado_id INT REFERENCES empleados(id)");
+            java.util.List<String> checks = new java.util.ArrayList<>();
+            try (java.sql.ResultSet rs=st.executeQuery("SELECT tc.CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS tc JOIN INFORMATION_SCHEMA.CHECK_CONSTRAINTS cc ON tc.CONSTRAINT_NAME=cc.CONSTRAINT_NAME AND tc.CONSTRAINT_SCHEMA=cc.CONSTRAINT_SCHEMA WHERE tc.TABLE_SCHEMA='PUBLIC' AND tc.TABLE_NAME='USUARIOS' AND UPPER(cc.CHECK_CLAUSE) LIKE '%ROL%' AND UPPER(cc.CHECK_CLAUSE) NOT LIKE '%ASESOR%'")) {while(rs.next()) checks.add(rs.getString(1));}
+            for(String check:checks) st.executeUpdate("ALTER TABLE usuarios DROP CONSTRAINT \""+check.replace("\"","\"\"")+"\"");
+            st.executeUpdate("ALTER TABLE usuarios ADD CONSTRAINT IF NOT EXISTS CK_USUARIO_ROL CHECK (rol IN ('ADMIN','RH','LIDER','ASESOR'))");
+            st.executeUpdate("CREATE UNIQUE INDEX IF NOT EXISTS UX_USUARIO_EMPLEADO ON usuarios(empleado_id)");
             System.out.println("Base de datos inicializada correctamente.");
             System.out.println("Las 9 tablas fueron verificadas o creadas.");
         }

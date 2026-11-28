@@ -119,10 +119,10 @@
         Dashboard
     </a>
 
-    <a href="empleados" >
+    <% if(request.getAttribute("asesorId")==null){ %><a href="empleados" >
         <i class="fa-solid fa-users"></i>
         Empleados
-    </a>
+    </a><% } %>
 
     <a href="asistencia.jsp">
         <i class="fa-solid fa-calendar-check"></i>
@@ -141,12 +141,12 @@
 
     <a href="llamadas"><i class="fa-solid fa-phone"></i> Llamadas</a>
 <a href="citas"><i class="fa-solid fa-calendar"></i> Citas</a>
-<a href="vacaciones"><i class="fa-solid fa-umbrella-beach"></i> Vacaciones</a>
-<a href="bajas"><i class="fa-solid fa-user-minus"></i> Bajas</a>
-<a href="reportes.jsp">
+<% if(request.getAttribute("asesorId")==null){ %><a href="vacaciones"><i class="fa-solid fa-umbrella-beach"></i> Vacaciones</a><% } %>
+<% if(request.getAttribute("asesorId")==null){ %><a href="bajas"><i class="fa-solid fa-user-minus"></i> Bajas</a><% } %>
+<% if(request.getAttribute("asesorId")==null){ %><a href="reportes.jsp">
         <i class="fa-solid fa-file-lines"></i>
         Reportes
-    </a>
+    </a><% } %>
 
     <div class="menu-title">SESIÓN</div>
 
@@ -155,4 +155,4 @@
         Cerrar sesión
     </a><form id="logoutForm" method="post" action="${pageContext.request.contextPath}/logout" style="display:none"></form>
 
-</aside><main style="margin-left:250px;padding:30px"><h1>Ventas</h1><% if(request.getParameter("ok")!=null){ %><div class="alert alert-success">Registro guardado.</div><% } if(request.getParameter("error")!=null){ %><div class="alert alert-danger">Revisa los datos; puede existir un registro duplicado.</div><% } if(editar){ %><form method="post" class="card p-4 mb-4"><input type="hidden" name="csrf" value="<%=h(csrf)%>"><input type="hidden" name="id" value="<%=h(actual.getOrDefault("id","0"))%>"><div class="row g-3"><div class="col-md-4"><label>Empleado</label><select name="empleado_id" class="form-select" required><option value="">Selecciona</option><% for(Map<String,String> e:empleados){ %><option value="<%=h(e.get("id"))%>" <%=e.get("id").equals(actual.get("empleado_id"))?"selected":""%>><%=h(e.get("nombre")+" "+e.get("apellido"))%></option><% } %></select></div><div class="col-md-4"><label>Fecha</label><input class="form-control" type="date" name="fecha" value='<%=h(actual.getOrDefault("fecha",java.time.LocalDate.now().toString()))%>' required></div><div class="col-md-4"><label>Cliente</label><input class="form-control" type="text" name="cliente" value='<%=h(actual.getOrDefault("cliente",""))%>' ></div><div class="col-md-4"><label>Producto</label><input class="form-control" type="text" name="producto" value='<%=h(actual.getOrDefault("producto",""))%>' ></div><div class="col-md-4"><label>Monto</label><input class="form-control" type="text" inputmode="decimal" data-money name="monto" value='<%=h(actual.getOrDefault("monto","0"))%>' required></div><div class="col-md-4"><label>Estado</label><select class="form-select" name="estado"><option <%= "REGISTRADA".equals(actual.get("estado"))?"selected":"" %>>REGISTRADA</option><option <%= "CANCELADA".equals(actual.get("estado"))?"selected":"" %>>CANCELADA</option></select></div></div><div class="mt-3"><button class="btn btn-success">Guardar</button> <a class="btn btn-outline-secondary" href="ventas">Nuevo / cancelar</a></div></form><% } %><div class="table-responsive bg-white p-3"><table class="table table-striped"><thead><tr><th>Empleado</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Monto</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><% for(Map<String,String> f:filas){ %><tr><td><%=h(f.get("empleado"))%></td><td><%=h(f.get("fecha"))%></td><td><%=h(f.get("cliente"))%></td><td><%=h(f.get("producto"))%></td><td><%=dinero(f.get("monto"))%></td><td><%=h(f.get("estado"))%></td><td><% if(editar){ %><a class="btn btn-sm btn-outline-primary" href="ventas?editar=<%=h(f.get("id"))%>">Editar</a><% } %></td></tr><% } %></tbody></table></div></main><script src="js/moneda.js"></script></body></html>
+<% if(((com.brokian.modelo.Usuario)session.getAttribute("usuarioAutenticado")).rol().equals("ADMIN")){ %><a href="usuarios"><i class="fa-solid fa-user-gear"></i> Usuarios</a><% } %><a href="mi-cuenta"><i class="fa-solid fa-key"></i> Mi cuenta</a></aside><main style="margin-left:250px;padding:30px"><h1>Ventas</h1><% if(request.getParameter("ok")!=null){ %><div class="alert alert-success">Registro guardado.</div><% } if(request.getParameter("error")!=null){ %><div class="alert alert-danger">Revisa los datos; puede existir un registro duplicado.</div><% } if(editar){ %><form method="post" class="card p-4 mb-4"><input type="hidden" name="csrf" value="<%=h(csrf)%>"><input type="hidden" name="id" value="<%=h(actual.getOrDefault("id","0"))%>"><div class="row g-3"><div class="col-md-4"><label>Empleado</label><select name="empleado_id" class="form-select" required><option value="">Selecciona</option><% for(Map<String,String> e:empleados){ %><option value="<%=h(e.get("id"))%>" <%=e.get("id").equals(actual.get("empleado_id"))?"selected":""%>><%=h(e.get("nombre")+" "+e.get("apellido"))%></option><% } %></select></div><div class="col-md-4"><label>Fecha</label><input class="form-control" type="date" name="fecha" value='<%=h(actual.getOrDefault("fecha",java.time.LocalDate.now().toString()))%>' required></div><div class="col-md-4"><label>Cliente</label><input class="form-control" type="text" name="cliente" value='<%=h(actual.getOrDefault("cliente",""))%>' ></div><div class="col-md-4"><label>Producto</label><input class="form-control" type="text" name="producto" value='<%=h(actual.getOrDefault("producto",""))%>' ></div><div class="col-md-4"><label>Monto</label><input class="form-control" type="text" inputmode="decimal" data-money name="monto" value='<%=h(actual.getOrDefault("monto","0"))%>' required></div><div class="col-md-4"><label>Estado</label><select class="form-select" name="estado"><option <%= "REGISTRADA".equals(actual.get("estado"))?"selected":"" %>>REGISTRADA</option><option <%= "CANCELADA".equals(actual.get("estado"))?"selected":"" %>>CANCELADA</option></select></div></div><div class="mt-3"><button class="btn btn-success">Guardar</button> <a class="btn btn-outline-secondary" href="ventas">Nuevo / cancelar</a></div></form><% } %><div class="table-responsive bg-white p-3"><table class="table table-striped"><thead><tr><th>Empleado</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Monto</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><% for(Map<String,String> f:filas){ %><tr><td><%=h(f.get("empleado"))%></td><td><%=h(f.get("fecha"))%></td><td><%=h(f.get("cliente"))%></td><td><%=h(f.get("producto"))%></td><td><%=dinero(f.get("monto"))%></td><td><%=h(f.get("estado"))%></td><td><% if(editar){ %><a class="btn btn-sm btn-outline-primary" href="ventas?editar=<%=h(f.get("id"))%>">Editar</a><% } %></td></tr><% } %></tbody></table></div></main><script src="js/moneda.js"></script></body></html>

@@ -119,10 +119,10 @@
         Dashboard
     </a>
 
-    <a href="empleados" >
+    <% if(request.getAttribute("asesorId")==null){ %><a href="empleados" >
         <i class="fa-solid fa-users"></i>
         Empleados
-    </a>
+    </a><% } %>
 
     <a href="asistencia.jsp">
         <i class="fa-solid fa-calendar-check"></i>
@@ -141,12 +141,12 @@
 
     <a href="llamadas"><i class="fa-solid fa-phone"></i> Llamadas</a>
 <a href="citas"><i class="fa-solid fa-calendar"></i> Citas</a>
-<a href="vacaciones"><i class="fa-solid fa-umbrella-beach"></i> Vacaciones</a>
-<a href="bajas"><i class="fa-solid fa-user-minus"></i> Bajas</a>
-<a href="reportes.jsp" class="<%=reporte?"active":""%>">
+<% if(request.getAttribute("asesorId")==null){ %><a href="vacaciones"><i class="fa-solid fa-umbrella-beach"></i> Vacaciones</a><% } %>
+<% if(request.getAttribute("asesorId")==null){ %><a href="bajas"><i class="fa-solid fa-user-minus"></i> Bajas</a><% } %>
+<% if(request.getAttribute("asesorId")==null){ %><a href="reportes.jsp" class="<%=reporte?"active":""%>">
         <i class="fa-solid fa-file-lines"></i>
         Reportes
-    </a>
+    </a><% } %>
 
     <div class="menu-title">SESIÓN</div>
 
@@ -155,7 +155,7 @@
         Cerrar sesión
     </a><form id="logoutForm" method="post" action="${pageContext.request.contextPath}/logout" style="display:none"></form>
 
-</aside><main style="margin-left:250px;padding:30px"><h1><%=reporte?"Reportes":"Dashboard"%></h1><p>Indicadores de la sucursal · <%=mes%>/<%=anio%></p><form class="filtros row g-2 mb-4" method="get"><div class="col-auto"><label>Mes</label><select name="mes" class="form-select"><% for(int i=1;i<=12;i++){%><option value="<%=i%>" <%=i==mes?"selected":""%>><%=i%></option><%}%></select></div><div class="col-auto"><label>Año</label><input name="anio" type="number" min="2000" max="2100" value="<%=anio%>" class="form-control"></div><div class="col-auto align-self-end"><button class="btn btn-success">Consultar</button> <%if(reporte){%><button type="button" class="btn btn-outline-secondary" onclick="window.print()">Imprimir / PDF</button><%}%></div></form>
+<% if(((com.brokian.modelo.Usuario)session.getAttribute("usuarioAutenticado")).rol().equals("ADMIN")){ %><a href="usuarios"><i class="fa-solid fa-user-gear"></i> Usuarios</a><% } %><a href="mi-cuenta"><i class="fa-solid fa-key"></i> Mi cuenta</a></aside><main style="margin-left:250px;padding:30px"><h1><%=reporte?"Reportes":request.getAttribute("asesorId")!=null?"Mi desempeño":"Dashboard"%></h1><p><%=request.getAttribute("asesorId")!=null?"Indicadores personales":"Indicadores de la sucursal"%> · <%=mes%>/<%=anio%></p><form class="filtros row g-2 mb-4" method="get"><div class="col-auto"><label>Mes</label><select name="mes" class="form-select"><% for(int i=1;i<=12;i++){%><option value="<%=i%>" <%=i==mes?"selected":""%>><%=i%></option><%}%></select></div><div class="col-auto"><label>Año</label><input name="anio" type="number" min="2000" max="2100" value="<%=anio%>" class="form-control"></div><div class="col-auto align-self-end"><button class="btn btn-success">Consultar</button> <%if(reporte){%><button type="button" class="btn btn-outline-secondary" onclick="window.print()">Imprimir / PDF</button><%}%></div></form>
 <% if(!reporte){ %><div class="row g-3 mb-4"><% String[] labels={"Ventas registradas","Monto vendido (MXN)","Asistencias","Faltas","Llamadas","Citas realizadas"};for(int i=0;i<keys.length;i++){%><div class="col-md-4"><div class="metric"><i class="fa-solid fa-chart-simple"></i><small><%=labels[i]%></small><h3><%=i==1?mx(total.get(keys[i])):total.get(keys[i])%></h3></div></div><%}%><div class="col-md-4"><div class="metric"><small>Empleados activos actualmente</small><h3><%=activos%></h3></div></div><div class="col-md-4"><div class="metric"><small>Asistencia sobre registros</small><h3><%=pct(total.get("presentes"),total.get("presentes").add(total.get("faltas")))%></h3></div></div></div>
 <div class="row g-3 mb-4"><div class="col-lg-8"><section class="visual"><h2 class="h5">Evolución de ventas</h2><p class="text-muted">Últimos seis meses · ventas registradas</p><% List<Integer> serie=(List<Integer>)request.getAttribute("tendencia"); List<String> periodos=(List<String>)request.getAttribute("periodos"); int max=Math.max(1,Collections.max(serie)); %><div class="chartbars"><%for(int i=0;i<serie.size();i++){%><div class="barcol"><strong><%=serie.get(i)%></strong><div class="bar" style="height:<%=150.0*serie.get(i)/max%>px"></div><small><%=periodos.get(i)%></small></div><%}%></div></section></div><div class="col-lg-4"><section class="visual"><h2 class="h5">Asistencia</h2><% BigDecimal base=total.get("presentes").add(total.get("faltas")); double ap=base.signum()==0?0:100*total.get("presentes").doubleValue()/base.doubleValue(); %><div class="donut" style="background:conic-gradient(#17b99b <%=ap%>%, <%=base.signum()==0?"#e8eef4":"#ef7777"%> 0)"><span><%=base.signum()==0?"Sin datos":pct(total.get("presentes"),base)%></span></div><p>Presentes y retardos: <%=total.get("presentes")%> · Faltas: <%=total.get("faltas")%></p></section></div></div>
 <div class="row g-3 mb-4"><div class="col-lg-6"><section class="visual"><h2 class="h5">Metas mensuales</h2><%String[] mk={"ventas","monto","llamadas","citas"};String[] ml={"Ventas","Monto vendido","Llamadas","Citas realizadas"};for(int i=0;i<mk.length;i++){BigDecimal a=BigDecimal.ZERO,b=BigDecimal.ZERO;for(Map<String,String> f:filas){BigDecimal m=n(f,"meta_"+mk[i]);if(m.signum()>0){b=b.add(m);a=a.add(n(f,mk[i]));}}double w=b.signum()==0?0:Math.min(100,100*a.doubleValue()/b.doubleValue());%><div class="mt-3"><div class="d-flex justify-content-between"><span><%=ml[i]%></span><strong><%=pct(a,b)%></strong></div><div class="track"><div class="fill" style="width:<%=w%>%"></div></div></div><%}%><small class="text-muted">Solo empleados con meta asignada.</small></section></div><div class="col-lg-6"><section class="visual"><h2 class="h5">Ranking de asesores</h2><%List<Map<String,String>> ranking=new ArrayList<>(filas);ranking.sort((a,b)->n(b,"ventas").compareTo(n(a,"ventas")));double top=ranking.isEmpty()?1:Math.max(1,n(ranking.get(0),"ventas").doubleValue());for(Map<String,String> f:ranking.subList(0,Math.min(5,ranking.size()))){%><div class="mt-3"><div class="d-flex justify-content-between"><span><%=h(f.get("empleado"))%></span><strong><%=n(f,"ventas")%></strong></div><div class="track"><div class="fill" style="width:<%=100*n(f,"ventas").doubleValue()/top%>%"></div></div></div><%}%><%if(ranking.isEmpty()){%><p>Sin empleados registrados.</p><%}%></section></div></div><a class="btn btn-brokian" href="reportes?mes=<%=mes%>&anio=<%=anio%>">Consultar reportes detallados</a><% }else{ %>

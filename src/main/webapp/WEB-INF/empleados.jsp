@@ -136,10 +136,10 @@
         Dashboard
     </a>
 
-    <a href="empleados" class="active">
+    <% if(request.getAttribute("asesorId")==null){ %><a href="empleados" class="active">
         <i class="fa-solid fa-users"></i>
         Empleados
-    </a>
+    </a><% } %>
 
     <a href="asistencia.jsp">
         <i class="fa-solid fa-calendar-check"></i>
@@ -158,12 +158,12 @@
 
     <a href="llamadas"><i class="fa-solid fa-phone"></i> Llamadas</a>
 <a href="citas"><i class="fa-solid fa-calendar"></i> Citas</a>
-<a href="vacaciones"><i class="fa-solid fa-umbrella-beach"></i> Vacaciones</a>
-<a href="bajas"><i class="fa-solid fa-user-minus"></i> Bajas</a>
-<a href="reportes.jsp">
+<% if(request.getAttribute("asesorId")==null){ %><a href="vacaciones"><i class="fa-solid fa-umbrella-beach"></i> Vacaciones</a><% } %>
+<% if(request.getAttribute("asesorId")==null){ %><a href="bajas"><i class="fa-solid fa-user-minus"></i> Bajas</a><% } %>
+<% if(request.getAttribute("asesorId")==null){ %><a href="reportes.jsp">
         <i class="fa-solid fa-file-lines"></i>
         Reportes
-    </a>
+    </a><% } %>
 
     <div class="menu-title">SESIÓN</div>
 
@@ -172,7 +172,7 @@
         Cerrar sesión
     </a><form id="logoutForm" method="post" action="${pageContext.request.contextPath}/logout" style="display:none"></form>
 
-</aside>
+<% if(((com.brokian.modelo.Usuario)session.getAttribute("usuarioAutenticado")).rol().equals("ADMIN")){ %><a href="usuarios"><i class="fa-solid fa-user-gear"></i> Usuarios</a><% } %><a href="mi-cuenta"><i class="fa-solid fa-key"></i> Mi cuenta</a></aside>
 
 <% List<Empleado> lista=(List<Empleado>)request.getAttribute("empleados"); boolean editar=Boolean.TRUE.equals(request.getAttribute("editar")); String csrf=h((String)session.getAttribute("csrfEmpleados")); %>
 <main class="main">

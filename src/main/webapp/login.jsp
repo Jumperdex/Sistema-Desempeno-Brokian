@@ -83,7 +83,7 @@
 
     </style>
 
-</head>
+<style>.password-wrap{position:relative}.password-wrap input{padding-right:48px}.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#52677a;padding:6px;line-height:1;cursor:pointer}.password-toggle:focus-visible{outline:2px solid #159c83;border-radius:4px}.password-wrap{display:flow-root}.password-wrap .password-toggle{top:19px}.login-card .password-wrap .password-toggle{top:25px}</style></head>
 
 <body>
 
@@ -96,7 +96,7 @@
 
     <p>Sistema Integral de Gestión del Desempeño</p>
 
-    <% if (request.getAttribute("error") != null
+    <% if (request.getAttribute("errorLogin") != null || request.getAttribute("error") != null
             || request.getParameter("error") != null) { %>
 
         <div class="alert alert-danger" role="alert">
@@ -118,14 +118,14 @@
             autocomplete="username"
             required>
 
-        <input
+        <div class="password-wrap"><input
             type="password"
             id="password"
             name="password"
             class="form-control"
             placeholder="Contraseña"
             autocomplete="current-password"
-            required>
+            required><button type="button" class="password-toggle" aria-label="Mostrar contraseña" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18" style="display:none"/></svg></button></div>
 
         <button
             class="btn btn-login w-100"
@@ -145,6 +145,6 @@
 
 </div>
 
-</body>
+<script>(function(){function setVisible(b,show){const input=b.parentElement.querySelector('input');input.type=show?'text':'password';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña');b.querySelector('.eye-slash').style.display=show?'':'none';}document.querySelectorAll('.password-toggle').forEach(function(b){b.addEventListener('click',function(){setVisible(b,b.parentElement.querySelector('input').type==='password');});const f=b.closest('form');if(f)f.addEventListener('reset',function(){setVisible(b,false);});});})();</script></body>
 
 </html>
