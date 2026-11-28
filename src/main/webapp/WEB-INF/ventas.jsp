@@ -1,0 +1,154 @@
+<%@page contentType="text/html" pageEncoding="UTF-8" import="java.util.*"%>
+<%! String h(String s){return s==null?"":s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("\"","&quot;").replace("'","&#39;");} %>
+<% List<Map<String,String>> filas=(List<Map<String,String>>)request.getAttribute("filas"), empleados=(List<Map<String,String>>)request.getAttribute("empleados"); boolean editar=Boolean.TRUE.equals(request.getAttribute("editar")); String csrf=(String)session.getAttribute("csrfIndicadores"); Map<String,String> actual=new HashMap<>(); for(Map<String,String> f:filas)if(f.get("id").equals(request.getParameter("editar")))actual=f; %>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Ventas | Brokian</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            font-family: "Segoe UI", sans-serif;
+            color: #102a4c;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            padding: 25px 18px;
+            background: #082544;
+            color: white;
+        }
+
+        .logo {
+            display: block;
+            width: 175px;
+            margin: 0 auto 35px;
+            background: white;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .menu-title {
+            margin: 20px 12px 10px;
+            color: #93a9be;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 8px;
+            padding: 13px 15px;
+            border-radius: 9px;
+            color: #dce7f1;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #17c9a8;
+            color: white;
+        }
+
+        .sidebar i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(15, 42, 76, 0.08);
+        }
+
+        .btn-brokian {
+            background: #17c9a8;
+            color: white;
+            border: none;
+        }
+
+        .btn-brokian:hover {
+            background: #11aa8e;
+            color: white;
+        }
+
+        .status-active {
+            display: inline-block;
+            background: #dff7eb;
+            color: #15824f;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .table thead th {
+            color: #52677d;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style></head><body><aside class="sidebar">
+
+    <img src="img/brokian.png" class="logo" alt="Logo Brokian">
+
+    <div class="menu-title">MENÚ PRINCIPAL</div>
+
+    <a href="dashboard.jsp">
+        <i class="fa-solid fa-chart-line"></i>
+        Dashboard
+    </a>
+
+    <a href="empleados" >
+        <i class="fa-solid fa-users"></i>
+        Empleados
+    </a>
+
+    <a href="asistencia.jsp">
+        <i class="fa-solid fa-calendar-check"></i>
+        Asistencia
+    </a>
+
+    <a href="ventas.jsp">
+        <i class="fa-solid fa-dollar-sign"></i>
+        Ventas
+    </a>
+
+    <a href="metas.jsp">
+        <i class="fa-solid fa-bullseye"></i>
+        Metas
+    </a>
+
+    <a href="reportes.jsp">
+        <i class="fa-solid fa-file-lines"></i>
+        Reportes
+    </a>
+
+    <div class="menu-title">SESIÓN</div>
+
+    <a href="#" onclick="document.getElementById('logoutForm').submit(); return false;">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Cerrar sesión
+    </a><form id="logoutForm" method="post" action="${pageContext.request.contextPath}/logout" style="display:none"></form>
+
+</aside><main style="margin-left:250px;padding:30px"><h1>Ventas</h1><% if(request.getParameter("ok")!=null){ %><div class="alert alert-success">Registro guardado.</div><% } if(request.getParameter("error")!=null){ %><div class="alert alert-danger">Revisa los datos; puede existir un registro duplicado.</div><% } if(editar){ %><form method="post" class="card p-4 mb-4"><input type="hidden" name="csrf" value="<%=h(csrf)%>"><input type="hidden" name="id" value="<%=h(actual.getOrDefault("id","0"))%>"><div class="row g-3"><div class="col-md-4"><label>Empleado</label><select name="empleado_id" class="form-select" required><option value="">Selecciona</option><% for(Map<String,String> e:empleados){ %><option value="<%=h(e.get("id"))%>" <%=e.get("id").equals(actual.get("empleado_id"))?"selected":""%>><%=h(e.get("nombre")+" "+e.get("apellido"))%></option><% } %></select></div><div class="col-md-4"><label>Fecha</label><input class="form-control" type="date" name="fecha" value='<%=h(actual.getOrDefault("fecha",java.time.LocalDate.now().toString()))%>' required></div><div class="col-md-4"><label>Cliente</label><input class="form-control" type="text" name="cliente" value='<%=h(actual.getOrDefault("cliente",""))%>' ></div><div class="col-md-4"><label>Producto</label><input class="form-control" type="text" name="producto" value='<%=h(actual.getOrDefault("producto",""))%>' ></div><div class="col-md-4"><label>Monto</label><input class="form-control" type="number" name="monto" value='<%=h(actual.getOrDefault("monto","0"))%>' min="0" step="0.01" required></div><div class="col-md-4"><label>Estado</label><select class="form-select" name="estado"><option <%= "REGISTRADA".equals(actual.get("estado"))?"selected":"" %>>REGISTRADA</option><option <%= "CANCELADA".equals(actual.get("estado"))?"selected":"" %>>CANCELADA</option></select></div></div><div class="mt-3"><button class="btn btn-success">Guardar</button> <a class="btn btn-outline-secondary" href="ventas">Nuevo / cancelar</a></div></form><% } %><div class="table-responsive bg-white p-3"><table class="table table-striped"><thead><tr><th>Empleado</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Monto</th><th>Estado</th><th>Acciones</th></tr></thead><tbody><% for(Map<String,String> f:filas){ %><tr><td><%=h(f.get("empleado"))%></td><td><%=h(f.get("fecha"))%></td><td><%=h(f.get("cliente"))%></td><td><%=h(f.get("producto"))%></td><td><%=h(f.get("monto"))%></td><td><%=h(f.get("estado"))%></td><td><% if(editar){ %><a class="btn btn-sm btn-outline-primary" href="ventas?editar=<%=h(f.get("id"))%>">Editar</a><% } %></td></tr><% } %></tbody></table></div></main></body></html>
