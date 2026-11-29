@@ -108,7 +108,10 @@
                 margin-left: 0;
             }
         }
-    </style></head><body><aside class="sidebar">
+    </style><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/mobile.css">
+<script defer src="${pageContext.request.contextPath}/js/mobile.js"></script>
+</head><body><aside class="sidebar">
 
     <img src="img/brokian.png" class="logo" alt="Logo Brokian">
 

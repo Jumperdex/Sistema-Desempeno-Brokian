@@ -121,6 +121,8 @@
             }
         }
     </style>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/mobile.css">
+<script defer src="${pageContext.request.contextPath}/js/mobile.js"></script>
 </head>
 
 <body>

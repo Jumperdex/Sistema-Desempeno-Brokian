@@ -83,7 +83,9 @@
 
     </style>
 
-<style>.password-wrap{position:relative}.password-wrap input{padding-right:48px}.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#52677a;padding:6px;line-height:1;cursor:pointer}.password-toggle:focus-visible{outline:2px solid #159c83;border-radius:4px}.password-wrap{display:flow-root}.password-wrap .password-toggle{top:19px}.login-card .password-wrap .password-toggle{top:25px}</style></head>
+<style>.password-wrap{position:relative}.password-wrap input{padding-right:48px}.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#52677a;padding:6px;line-height:1;cursor:pointer}.password-toggle:focus-visible{outline:2px solid #159c83;border-radius:4px}.password-wrap{display:flow-root}.password-wrap .password-toggle{top:19px}.login-card .password-wrap .password-toggle{top:25px}</style><link rel="stylesheet" href="${pageContext.request.contextPath}/css/mobile.css">
+<script defer src="${pageContext.request.contextPath}/js/mobile.js"></script>
+</head>
 
 <body>
 

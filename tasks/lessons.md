@@ -1,0 +1,2 @@
+- Verify that Java package declarations match their source directory before advising NetBeans Run File.
+- Inspect NetBeans' actual action mapping name before configuring Run File; it uses run.single.main.
