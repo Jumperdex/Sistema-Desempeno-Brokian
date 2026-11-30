@@ -1,266 +1,174 @@
-<div align="center">
+# BrokianPerformance
 
-# 🚀 Brokian Performance
-
-### Sistema Integral para la Gestión del Desempeño del Personal
-
-<img src="docs/logo.png" width="180">
+### Sistema Integral de Gestión del Desempeño
 
 ![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-green)
-![Maven](https://img.shields.io/badge/Maven-3.9-red)
-![JUnit](https://img.shields.io/badge/JUnit-5-blue)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-Passing-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue)
+![Tomcat](https://img.shields.io/badge/Tomcat-9-yellow)
+![Maven](https://img.shields.io/badge/Maven-Build-red)
+![H2](https://img.shields.io/badge/Database-H2-blue)
+![JUnit](https://img.shields.io/badge/Tests-18%20Passed-brightgreen)
 
-</div>
+## Descripción
 
----
+BrokianPerformance es un sistema web desarrollado para centralizar la información del personal y facilitar el seguimiento de indicadores de desempeño de la sucursal Brokian.
 
-# 📖 Descripción
+El proyecto fue desarrollado como parte del Tetramestre Empresarial I de Universidad Tecmilenio, aplicando la metodología de cascada.
 
-Brokian Performance es una plataforma web desarrollada para administrar el desempeño del personal mediante indicadores clave (KPIs).
+## Problema y solución
 
-El sistema permite:
+La administración de información mediante registros independientes dificulta el seguimiento de metas, la consulta de indicadores y la generación de reportes.
 
-- ✅ Asistencia
-- ✅ Puntualidad
-- ✅ Ventas
-- ✅ Metas
-- ✅ Rendimiento
-- ✅ Dashboard
-- ✅ Reportes
+BrokianPerformance centraliza estos procesos en una plataforma que facilita la consulta de información y apoya la toma de decisiones.
 
----
+## Funcionalidades
 
-# 📸 Vista previa
+- Inicio y cierre de sesión.
+- Administración de usuarios y permisos.
+- Gestión de empleados.
+- Registro de asistencia.
+- Registro de ventas.
+- Administración de metas mensuales.
+- Registro de llamadas y citas.
+- Gestión de vacaciones y bajas.
+- Dashboard de indicadores y gráficas.
+- Panel individual para asesores.
+- Generación de reportes y exportación CSV.
+- Eliminación de registros exclusiva para administradores.
+- Diseño adaptable a computadoras, tablets y celulares.
+- Persistencia de información mediante H2.
 
-<p align="center">
+## Tecnologías utilizadas
 
-<img src="docs/login.png" width="800">
-
-</p>
-
----
-
-# 🎯 Problema
-
-Actualmente la empresa administra la información mediante hojas de cálculo y registros independientes.
-
-Esto provoca:
-
-❌ Información dispersa
-
-❌ Reportes tardados
-
-❌ Difícil seguimiento
-
-❌ Poco control de metas
-
----
-
-# 💡 Solución
-
-Brokian Performance centraliza toda la información del personal en una sola plataforma.
-
-```
-Asistencia
-↓
-
-Ventas
-
-↓
-
-Metas
-
-↓
-
-KPIs
-
-↓
-
-Dashboard
-
-↓
-
-Reportes
-```
-
----
-
-# 🏗 Arquitectura
-
-<p align="center">
-
-<img src="docs/arquitectura.png">
-
-</p>
-
----
-
-# 📂 Estructura
-
-```text
-src
-│
-├── controller
-├── model
-├── repository
-├── service
-├── config
-├── dashboard
-└── reports
-```
-
----
-
-# 📈 Dashboard
-
-El sistema mostrará:
-
-📊 Asistencia
-
-📈 Ventas
-
-🎯 Metas
-
-📞 Llamadas
-
-📅 Citas
-
-👨‍💼 Rendimiento
-
----
-
-# 🛠 Tecnologías
-
-| Tecnología | Uso |
-|------------|------|
+| Tecnología | Aplicación |
+|---|---|
 | Java 17 | Backend |
-| Spring Boot | Framework |
-| Maven | Dependencias |
-| GitHub | Versionamiento |
+| JSP y Servlets | Aplicación web |
+| Apache Tomcat 9 | Servidor de aplicaciones |
+| H2 2.3.232 | Base de datos |
+| JDBC | Acceso a datos |
+| Maven | Dependencias y compilación |
+| HTML, CSS y JavaScript | Interfaz de usuario |
+| JUnit 5.11.4 | Pruebas automatizadas |
+| Git y GitHub | Control de versiones |
 | GitHub Actions | Integración continua |
-| MySQL | Base de datos |
-| JUnit | Pruebas |
 
----
+## Arquitectura
 
-# 🚀 Instalación
+El sistema utiliza el patrón MVC (Modelo-Vista-Controlador), separando la presentación, la lógica de negocio y el acceso a datos para facilitar su mantenimiento.
+
+## Seguridad
+
+El sistema incorpora cuatro roles de usuario:
+
+- ADMIN: administración general del sistema.
+- RH: gestión de recursos humanos.
+- LIDER: seguimiento de indicadores y actividad del personal.
+- ASESOR: acceso a su información autorizada.
+
+Se implementaron contraseñas protegidas mediante hash, control de sesiones, restricciones de acceso y validaciones administrativas para la eliminación de registros.
+
+## Instalación
+
+### Requisitos
+
+- JDK 17 o compatible.
+- Apache Maven.
+- Apache Tomcat 9.
+- Git.
+
+### Clonar el repositorio
 
 ```bash
-git clone https://github.com/usuario/Brokian-Performance.git
-
-cd Brokian-Performance
-
-mvn clean install
-
-mvn spring-boot:run
+git clone https://github.com/Jumperdex/Sistema-Desempeno-Brokian.git
+cd Sistema-Desempeno-Brokian
+git checkout main
 ```
 
----
-
-# 🧪 Pruebas
+### Compilar el proyecto
 
 ```bash
-mvn test
+mvn clean verify
 ```
 
----
-
-# 👤 Usuario
-
-Puede:
-
-- Registrar asistencia
-- Consultar metas
-- Registrar ventas
-- Consultar indicadores
-
----
-
-# 👨‍💼 Administrador
-
-Puede:
-
-- Administrar usuarios
-- Crear metas
-- Dashboard
-- Reportes
-
----
-
-# 🌳 Flujo Git
+El archivo generado se encuentra en:
 
 ```text
-main
-│
-develop
-│
-├── feature/login
-├── feature/asistencia
-├── feature/ventas
-├── feature/metas
-├── feature/reportes
-└── feature/dashboard
+target/BrokianPerformance.war
 ```
 
----
+Desplegar el archivo WAR en Apache Tomcat y consultar el manual de instalación para configurar la primera cuenta de administrador.
 
-# 📅 Roadmap
+## Pruebas y calidad
 
-## ✅ v1.0
+Resultados de las pruebas automatizadas del 29 de noviembre de 2026:
 
-- Login
+| Indicador | Resultado |
+|---|---|
+| Pruebas ejecutadas | 18 |
+| Pruebas aprobadas | 18 |
+| Fallos | 0 |
+| Errores | 0 |
+| Pruebas omitidas | 0 |
+| Tiempo de compilación | 7.980 segundos |
+| Resultado | BUILD SUCCESS |
 
-- Empleados
+Las pruebas incluyen validaciones de integridad de base de datos, protección de contraseñas y cálculo de metas.
 
-- Asistencia
+GitHub Actions permite automatizar la compilación, ejecución de pruebas y generación de artefactos.
 
-- Ventas
+## Documentación
 
-- Metas
+- [Manual de instalación](docs/manual-instalacion.md)
+- [Manual de usuario](docs/manual-usuario.md)
+- [Arquitectura del sistema](docs/arquitectura.md)
+- [Base de datos](docs/base-de-datos.md)
+- [Documentación de pruebas](docs/pruebas.md)
+- [Historial de cambios](CHANGELOG.md)
 
-- Dashboard
+## Control de versiones
 
----
+El desarrollo se organizó mediante las siguientes ramas:
 
-## 🚀 v2.0
+- `main`: versión principal.
+- `develop`: integración de funcionalidades.
+- `feature/backend`: desarrollo de funcionalidades.
 
-- Excel
+Los cambios se integran mediante Pull Requests y comprobaciones automatizadas.
 
-- PDF
+## Roadmap
 
-- App móvil
+### Funcionalidades implementadas
 
-- IA
+- [x] Autenticación y control de usuarios.
+- [x] Gestión de empleados.
+- [x] Registro de asistencia, ventas y metas.
+- [x] Dashboard y reportes.
+- [x] Gestión de actividad comercial y recursos humanos.
+- [x] Compatibilidad con dispositivos móviles.
+- [x] Eliminación administrativa de registros.
+- [x] Pruebas automatizadas.
+- [x] Integración continua.
+- [x] Documentación técnica.
 
----
+### Mejoras futuras
 
-# 🤝 Contribuir
+- [ ] Exportación avanzada a Excel y PDF.
+- [ ] Notificaciones automáticas.
+- [ ] Historial de acciones administrativas.
+- [ ] Copias de seguridad automatizadas.
+- [ ] Despliegue en un servidor con HTTPS.
+- [ ] Ampliación de pruebas de seguridad y autorización.
 
-```bash
-git clone
+## Estado del proyecto
 
-git checkout develop
+Prototipo académico funcional. Las pruebas automatizadas aprobadas no representan una certificación completa de seguridad. Para su implementación en producción se requiere una revisión adicional de seguridad, infraestructura y protección de datos.
 
-git checkout -b feature/nueva
+## Autor
 
-git commit
-
-git push
-
-Pull Request
-```
-
----
-
-# 👨‍💻 Autor
-
-Juan Felipe
-
-Proyecto Integrador
+**Juan Felipe**
 
 Universidad Tecmilenio
+
+Tetramestre Empresarial I
 
 2026

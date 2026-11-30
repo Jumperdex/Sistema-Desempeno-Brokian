@@ -1,0 +1,25 @@
+/* Brokian: mejoras de navegacion movil */
+.mobile-nav,.mobile-overlay{display:none}
+.sidebar{overflow-y:auto}
+@media screen and (max-width:900px){
+ body{min-width:0}
+ .mobile-nav{display:flex;position:sticky;top:0;z-index:1030;align-items:center;gap:12px;padding:10px 16px;background:#082544;color:white;box-shadow:0 2px 8px #08254422}
+ .mobile-nav button{background:transparent;color:white;border:1px solid #ffffff70;border-radius:8px;min-width:44px;min-height:44px;font-size:22px}
+ .sidebar{position:fixed!important;inset:0 auto 0 0;width:min(290px,85vw)!important;height:100vh!important;height:100dvh!important;z-index:1050;transform:translateX(-105%);visibility:hidden;transition:transform .2s;overflow-y:auto!important;overscroll-behavior:contain}
+ .sidebar.mobile-open{transform:translateX(0);visibility:visible}
+ .mobile-overlay:not([hidden]){display:block;position:fixed;inset:0;background:#08254488;z-index:1040;border:0;width:100%;height:100%}
+ body.mobile-menu-open{overflow:hidden}
+ main,.main{margin-left:0!important;padding:16px!important;min-width:0;max-width:100%}
+ .panel,.visual,.metric{padding:16px!important;min-width:0;overflow-wrap:anywhere}
+ h1{font-size:1.65rem} h2{overflow-wrap:anywhere}
+ .table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .table-responsive table{min-width:600px}
+ .form-control,.form-select{font-size:16px;min-height:44px;max-width:100%}
+ .btn{min-height:44px;white-space:normal}
+ .d-flex.gap-2,.filtros{flex-wrap:wrap}
+ .chartbars{gap:4px}.barcol small{font-size:10px;overflow-wrap:anywhere}
+ .login-card{padding:26px 20px!important;margin:16px auto}
+ header{overflow-wrap:anywhere}
+}
+@media print{.mobile-nav,.mobile-overlay{display:none!important}}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none!important}}
